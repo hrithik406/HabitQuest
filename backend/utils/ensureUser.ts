@@ -1,6 +1,6 @@
 import User, { IUser } from "../models/User";
 
-function buildGuestUser(userId: string, timezone = "UTC") {
+function buildGuestUser(userId: string, timezone = "Asia/Kolkata") {
   return {
     _id: userId,
     username: `guest-${userId}`,
@@ -10,7 +10,7 @@ function buildGuestUser(userId: string, timezone = "UTC") {
   };
 }
 
-export async function ensureUser(userId: string, timezone = "UTC"): Promise<IUser> {
+export async function ensureUser(userId: string, timezone = "Asia/Kolkata"): Promise<IUser> {
   const existing = await User.findById(userId);
   if (existing) {
     if (timezone && existing.timezone !== timezone) {
