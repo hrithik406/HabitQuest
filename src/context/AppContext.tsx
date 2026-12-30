@@ -230,7 +230,7 @@ export function AppProvider({ children }: AppProviderProps): ReactElement {
           api
             .getUser(userId)
             .then(({ user }) => dispatch({ type: "SET_USER", payload: user }))
-            .catch(() => { });
+            .catch((err) => console.error("Failed to load user:", err));
         });
     } else if (status === "unauthenticated") {
       // Clear data if they log out
@@ -436,14 +436,14 @@ async (habitId: string): Promise<CompleteHabitResponse> => {
         dispatch
       }}
     >
-      {/* Show a cool spinner while NextAuth is doing its initial cookie check */}
+      {/* Show a cool spinner while NextAuth is doing its initial cookie check
       {status === "loading" ? (
         <div className="min-h-screen bg-slate-950 flex items-center justify-center">
           <div className="w-12 h-12 border-4 border-violet-500/30 border-t-violet-500 rounded-full animate-spin" />
         </div>
-      ) : (
-        children
-      )}
+      ) : ( */}
+        {children}
+      
     </AppContext.Provider>
   );
 }
