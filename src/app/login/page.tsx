@@ -97,7 +97,7 @@ function LoginContent() {
         e.preventDefault();
         setError("");
         setSuccessMsg("");
-        setIsLoading(true);
+        // setIsLoading(true);
 
         if (!isLogin) {
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
