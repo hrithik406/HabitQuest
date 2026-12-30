@@ -184,7 +184,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps): Rea
 
   return (
     <>
-      <AnimatePresence mode="wait">
+      <AnimatePresence >
         {!user ? (
           /* ── Loading Splash Screen ── */
           <motion.div
