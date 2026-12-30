@@ -28,12 +28,12 @@ function LoginContent() {
         return () => window.removeEventListener("popstate", handleBackButton);
     }, [router]);
 
-    const [identifier, setIdentifier] = useState(""); 
-    const [email, setEmail] = useState(""); 
-    const [username, setUsername] = useState(""); 
+    const [identifier, setIdentifier] = useState("");
+    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
-    
+
     // 🚨 NEW: Added state for the 6-digit code
     const [otp, setOtp] = useState("");
 
@@ -90,7 +90,7 @@ function LoginContent() {
         }
 
         router.refresh();
-        router.push("/dashboard");
+        window.location.href = "/dashboard"
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -121,7 +121,7 @@ function LoginContent() {
                     setIsLoading(false);
                     return;
                 }
-                router.push("/dashboard");
+                window.location.href = "/dashboard"
 
             } else {
                 const res = await fetch(`${API_URL}/api/auth/register`, {
@@ -184,7 +184,7 @@ function LoginContent() {
 
                 {/* ── SUCCESS UI (REPLACES FORM) ── */}
                 {successMsg ? (
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         className="text-center space-y-6"
@@ -192,7 +192,7 @@ function LoginContent() {
                         <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-400 text-sm font-bold">
                             {successMsg}
                         </div>
-                        
+
                         {/* 🚨 NEW: OTP Verification Form */}
                         <form onSubmit={handleVerifyOtp} className="space-y-4">
                             <div>
@@ -218,7 +218,7 @@ function LoginContent() {
 
                         <div className="pt-4 border-t border-slate-800">
                             {canResend ? (
-                                <button 
+                                <button
                                     onClick={handleResendEmail}
                                     className="text-sm font-bold text-violet-400 hover:text-violet-300 transition-colors"
                                 >
