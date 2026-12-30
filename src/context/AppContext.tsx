@@ -57,7 +57,7 @@ const api = {
     });
   },
 
-  completeHabit(habitId: string, userId: string, timeZone = "Asia/Kolkata"): Promise<CompleteHabitResponse> {
+  completeHabit(habitId: string, userId: string, timeZone = "UTC"): Promise<CompleteHabitResponse> {
     const clientDate = getDateIsoInTimeZone(timeZone);
     return apiFetch(`/habits/${habitId}/complete`, {
       method: "POST",

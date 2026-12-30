@@ -102,7 +102,7 @@ const userSchema = new Schema<IUser>(
     gold: { type: Number, default: 0, min: 0 },
     level: { type: Number, default: 1, min: 1 },
     ownedRewards: [rewardSchema],
-    timezone: { type: String, default: "Asia/Kolkata" },
+    timezone: { type: String, default: "UTC" },
     joinedAt: { type: Date, default: Date.now },
 
     // ⬇️ 2. ADDED THESE THREE LINES TO THE MONGOOSE SCHEMA ⬇️
